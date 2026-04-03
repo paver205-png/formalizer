@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formalizer README</title>
+<style>
+  :root {
+    --bg:        #0d1117;
+    --surface:   #161b22;
+    --border:    #30363d;
+    --accent:    #58a6ff;
+    --green:     #3fb950;
+    --purple:    #bc8cff;
+    --orange:    #f0883e;
+    --yellow:    #e3b341;
+    --text:      #e6edf3;
+    --muted:     #8b949e;
+    --code-bg:   #1f2937;
+    --tag-bg:    #1c2433;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 32px 16px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 48px 32px 36px;
+    background: linear-gradient(160deg, #161b22 0%, #0d1117 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 32px;
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #58a6ff, #bc8cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .header p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 540px;
+    margin: 0 auto 20px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .badge-blue   { background: #1c3a5e; color: #58a6ff; border: 1px solid #1f4e80; }
+  .badge-green  { background: #1a3a25; color: #3fb950; border: 1px solid #2a5a35; }
+  .badge-purple { background: #2d1f4e; color: #bc8cff; border: 1px solid #4a2d80; }
+  .badge-orange { background: #3a2010; color: #f0883e; border: 1px solid #6a3a1a; }
+
+  /* SECTIONS */
+  section { margin-bottom: 28px; }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--purple);
+    margin: 16px 0 8px;
+  }
+  p { color: var(--text); margin-bottom: 10px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .feature-card .icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .feature-card .title { font-weight: 600; color: var(--text); margin-bottom: 4px; font-size: 0.9rem; }
+  .feature-card .desc  { color: var(--muted); font-size: 0.83rem; line-height: 1.5; }
+
+  /* CODE */
+  pre, code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.82rem;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    margin: 10px 0;
+    line-height: 1.6;
+  }
+  code { background: #2a3340; padding: 1px 6px; border-radius: 4px; color: #f0883e; }
+
+  /* SYNTAX COLORS */
+  .kw  { color: #ff7b72; }
+  .str { color: #a5d6ff; }
+  .num { color: #79c0ff; }
+  .key { color: #7ee787; }
+  .cm  { color: #6e7681; font-style: italic; }
+  .punc{ color: #8b949e; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 10px 0; }
+  th {
+    background: #1c2433;
+    color: var(--accent);
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1c2228; }
+
+  /* TAG PILLS */
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: monospace;
+  }
+  .tag-n { background: #1a3a25; color: #3fb950; }
+  .tag-d { background: #2d1f4e; color: #bc8cff; }
+  .tag-s { background: #1c3a5e; color: #58a6ff; }
+  .tag-w { background: #3a2010; color: #f0883e; }
+
+  /* NOTICE */
+  .notice {
+    border-left: 3px solid var(--yellow);
+    background: #1e1a10;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: #c9a227;
+    margin: 12px 0;
+  }
+  .notice strong { color: var(--yellow); }
+
+  /* FILE TREE */
+  .tree {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: monospace;
+    font-size: 0.83rem;
+    line-height: 2;
+  }
+  .tree .dir  { color: var(--accent); }
+  .tree .file { color: var(--green); }
+  .tree .note { color: var(--muted); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>⚙ Formalizer</h1>
+    <p>Deterministic event extraction from natural language text using spaCy syntax parsing and a rule-based determinism layer.</p>
+    <div class="badges">
+      <span class="badge badge-blue">Python 3.10+</span>
+      <span class="badge badge-green">spaCy 3.x</span>
+      <span class="badge badge-purple">Rule-Based</span>
+      <span class="badge badge-orange">MIT License</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section>
+    <h2>📌 Overview</h2>
+    <p>
+      Formalizer extracts structured event chains — <code>action + agent</code> pairs — from plain English text.
+      It combines spaCy's dependency parser with a deterministic rule layer that enforces full transparency
+      and reproducibility of results.
+    </p>
+    <div class="notice">
+      <strong>Reproducibility Note:</strong> Results are fully reproducible when the spaCy model version is pinned.
+      See <strong>Installation</strong> for the required version. Upgrading the model may alter parse graphs
+      and therefore event output.
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <h2>🚀 Key Features</h2>
+    <div class="card-grid">
+      <div class="feature-card">
+        <div class="icon">🔍</div>
+        <div class="title">Extraction Engine</div>
+        <div class="desc">Events extracted in strict format: <code>action: lemma</code>, <code>agent: string</code>. One rule per decision.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔗</div>
+        <div class="title">Smart Inheritance</div>
+        <div class="desc">Deterministic subject inheritance for infinitives, participial clauses, and verb chains.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🏷️</div>
+        <div class="title">Auto-Classification</div>
+        <div class="desc">Text automatically classified as <span class="tag tag-n">NARRATIVE</span> or <span class="tag tag-d">DECLARATIVE</span> based on event density.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📦</div>
+        <div class="title">Batch Processing</div>
+        <div class="desc">Process any number of <code>.txt</code> files via CLI with progress bars and summary reports.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📊</div>
+        <div class="title">Rich Reporting</div>
+        <div class="desc">Per-file JSON output and a consolidated <code>report_summary.csv</code> with uncertainty metrics.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🚫</div>
+        <div class="title">Zero-Guess Policy</div>
+        <div class="desc">If an agent cannot be resolved from the dependency graph, it is marked <code>unknown</code>. No inference.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT STRUCTURE -->
+  <section>
+    <h2>📂 Project Structure</h2>
+    <div class="tree">
+      <span class="dir">formalizer_project/</span><br>
+      &nbsp;&nbsp;├── <span class="file">formalizer_v11.py</span>&nbsp;&nbsp;<span class="note"># Core: linguistic analysis, filtering, event typing</span><br>
+      &nbsp;&nbsp;├── <span class="file">cli.py</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="note"># Interface: CLI runner, progress bars (tqdm), report generation</span><br>
+      &nbsp;&nbsp;├── <span class="file">evaluator.py</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="note"># Quality: accuracy evaluation tool (Ratio metric)</span><br>
+      &nbsp;&nbsp;├── <span class="file">requirements.txt</span>&nbsp;&nbsp;<span class="note"># Pinned dependencies</span><br>
+      &nbsp;&nbsp;├── <span class="dir">input/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="note"># Place .txt input files here</span><br>
+      &nbsp;&nbsp;└── <span class="dir">output/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="note"># JSON results + report_summary.csv</span>
+    </div>
+  </section>
+
+  <!-- INSTALLATION -->
+  <section>
+    <h2>⚙️ Installation</h2>
+    <p>Install pinned dependencies:</p>
+    <pre><span class="kw">pip install</span> spacy==3.7.2 tqdm==4.66.1</pre>
+    <p>Download the pinned language model:</p>
+    <pre><span class="kw">python</span> -m spacy download en_core_web_sm-3.7.1</pre>
+    <p>Or install from <code>requirements.txt</code>:</p>
+    <pre><span class="kw">pip install</span> -r requirements.txt</pre>
+
+    <h3>requirements.txt</h3>
+    <pre><span class="str">spacy</span><span class="punc">==</span><span class="num">3.7.2</span>
+<span class="str">tqdm</span><span class="punc">==</span><span class="num">4.66.1</span>
+<span class="cm"># spaCy model: en_core_web_sm-3.7.1</span>
+<span class="cm"># Do NOT upgrade without re-validating event output.</span></pre>
+  </section>
+
+  <!-- USAGE -->
+  <section>
+    <h2>▶️ Usage</h2>
+    <pre><span class="cm"># Default (uses input/ and output/ folders)</span>
+<span class="kw">python</span> cli.py
+
+<span class="cm"># Custom paths</span>
+<span class="kw">python</span> cli.py --input path/to/in --output path/to/out</pre>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section>
+    <h2>📥 Examples</h2>
+
+    <h3>Example 1 — Explicit agent</h3>
+    <p>Input (<code>input/example.txt</code>):</p>
+    <pre>John went to the store and bought milk.</pre>
+    <p>Output (<code>output/example.json</code>):</p>
+    <pre>{
+  <span class="key">"type"</span>: <span class="str">"narrative"</span>,
+  <span class="key">"stats"</span>: { <span class="key">"sentences"</span>: <span class="num">1</span>, <span class="key">"events"</span>: <span class="num">2</span> },
+  <span class="key">"events"</span>: [
+    { <span class="key">"action"</span>: <span class="str">"go"</span>,  <span class="key">"agent"</span>: <span class="str">"john"</span> },
+    { <span class="key">"action"</span>: <span class="str">"buy"</span>, <span class="key">"agent"</span>: <span class="str">"john"</span> }
+  ]
+}</pre>
+
+    <h3>Example 2 — Unresolved agent</h3>
+    <p>Input:</p>
+    <pre>The document was signed and sent for approval.</pre>
+    <p>Output:</p>
+    <pre>{
+  <span class="key">"type"</span>: <span class="str">"narrative"</span>,
+  <span class="key">"stats"</span>: { <span class="key">"sentences"</span>: <span class="num">1</span>, <span class="key">"events"</span>: <span class="num">2</span> },
+  <span class="key">"events"</span>: [
+    { <span class="key">"action"</span>: <span class="str">"sign"</span>, <span class="key">"agent"</span>: <span class="str">"unknown"</span> },
+    { <span class="key">"action"</span>: <span class="str">"send"</span>, <span class="key">"agent"</span>: <span class="str">"unknown"</span> }
+  ]
+}</pre>
+  </section>
+
+  <!-- TEXT CLASSIFICATION -->
+  <section>
+    <h2>🏷️ Text Classification</h2>
+    <p>Each processed file is automatically classified based on event density per sentence:</p>
+    <div class="card">
+      <table>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Typical sources</th>
+        </tr>
+        <tr>
+          <td><span class="tag tag-n">NARRATIVE</span></td>
+          <td>High event density — actions, agents, and temporal flow are clearly present.</td>
+          <td>News articles, chronicles, case descriptions</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-d">DECLARATIVE</span></td>
+          <td>Low event density — abstract statements, principles, or definitions dominate.</td>
+          <td>Statutes, axioms, philosophical texts</td>
+        </tr>
+      </table>
+    </div>
+    <div class="notice">
+      <strong>Note:</strong> In DECLARATIVE texts, event extraction may be fragmentary due to
+      impersonal constructions and abstract subjects. The <strong>Ratio</strong> metric in
+      <code>report_summary.csv</code> quantifies the proportion of unresolved agents per file,
+      helping you assess source suitability before downstream processing.
+    </div>
+  </section>
+
+  <!-- EVALUATOR -->
+  <section>
+    <h2>📐 Evaluator</h2>
+    <p>
+      <code>evaluator.py</code> compares formalizer output against a manually annotated
+      gold standard and computes the <strong>Ratio</strong> metric — the share of correctly
+      resolved agents per file.
+    </p>
+    <pre><span class="kw">python</span> evaluator.py --gold gold_standard.json --result output/example.json</pre>
+    <p>The Ratio value appears in <code>report_summary.csv</code> for each processed file,
+    providing a quick signal of extraction reliability.</p>
+  </section>
+
+  <!-- DESIGN PRINCIPLES -->
+  <section>
+    <h2>🧠 Design Principles</h2>
+    <div class="card-grid">
+      <div class="feature-card">
+        <div class="title">🚫 Zero-Guess Policy</div>
+        <div class="desc">The system never infers an agent. If the dependency graph provides no resolved subject, the agent is set to <code>unknown</code>.</div>
+      </div>
+      <div class="feature-card">
+        <div class="title">🔁 Reproducibility</div>
+        <div class="desc">All rule logic is deterministic. Results are identical across runs when the spaCy model version is pinned.</div>
+      </div>
+      <div class="feature-card">
+        <div class="title">📉 Traceable Uncertainty</div>
+        <div class="desc">The Ratio metric exposes the proportion of unresolved agents per document, making uncertainty visible and measurable.</div>
+      </div>
+      <div class="feature-card">
+        <div class="title">🔍 Transparent Logic</div>
+        <div class="desc">Every classification and inheritance decision follows an explicit rule. No probabilistic models are used in event assembly.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS -->
+  <section>
+    <h2>⚠️ Limitations</h2>
+    <div class="card">
+      <table>
+        <tr><th>Limitation</th><th>Detail</th></tr>
+        <tr>
+          <td>Narrative-optimised</td>
+          <td>Best results on text with clear actors and sequential actions. DECLARATIVE texts yield fewer resolved events.</td>
+        </tr>
+        <tr>
+          <td>Model dependency</td>
+          <td>Parse quality depends on <code>en_core_web_sm</code>. Upgrading the model without re-validation may change output.</td>
+        </tr>
+        <tr>
+          <td>English only</td>
+          <td>Inheritance rules and the entity type table are designed for English syntax.</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section>
+    <h2>🔮 Roadmap</h2>
+    <div class="card">
+      <table>
+        <tr><th>Feature</th><th>Description</th></tr>
+        <tr><td><strong>Pattern Protocol</strong></td><td>Semantic relation extraction for DECLARATIVE texts — concepts instead of events.</td></tr>
+        <tr><td><strong>HTML Dashboard</strong></td><td>Browser-based visualisation of event chains and agent graphs.</td></tr>
+        <tr><td><strong>Multi-language Support</strong></td><td>Adapting inheritance rules for languages beyond English.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Licensed under <strong>MIT</strong> &nbsp;·&nbsp; Author: <strong>Valerii Bychkov</strong></p>
+  </div>
+
+</div>
+</body>
+</html>
