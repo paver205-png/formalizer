@@ -8,7 +8,7 @@ Formalizer extracts structured event chains (action + agent) from raw text using
 
 Full interactive documentation and project showcase:
 
-👉 [https://YOUR_USERNAME.github.io/formalizer/](https://YOUR_USERNAME.github.io/formalizer/)
+👉https://paver205-png.github.io/formalizer/
 
 ---
 
